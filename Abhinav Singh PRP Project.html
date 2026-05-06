@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Abhinav Singh - Resume</title>
+  <link href="./Abhinav Singh - Resume final_files/css2" rel="stylesheet">
+
+  <style>
+    /* CSS Variables */
+    :root {
+      --gold: #c8a84b;
+      --dark-bg: #0d0b08;
+      --card-bg: #1a1710;
+      --border: #3a3020;
+      --text: #c2b49a;
+      --text-dim: #7a6a48;
+    }
+
+    /* Dark mode */
+    body {
+      background-color: var(--dark-bg);
+      color: var(--text);
+      font-family: 'Crimson Text', Georgia, serif;
+      font-size: 18px;
+      line-height: 1.7;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Light mode */
+    body.light-mode {
+      background-color: #f5eed8;
+      color: #2a2010;
+      --dark-bg: #f5eed8;
+      --card-bg: #ede0c0;
+      --border: #c8a84b;
+      --text: #2a2010;
+      --text-dim: #6a5a30;
+    }
+
+    /* Top bar */
+    .topbar {
+      background-color: #131009;
+      border-bottom: 1px solid var(--gold);
+      padding: 12px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    body.light-mode .topbar {
+      background-color: #e8d8a8;
+    }
+
+    .topbar-name {
+      font-family: 'Cinzel', serif;
+      color: var(--gold);
+      font-size: 1rem;
+      letter-spacing: 3px;
+    }
+
+    .topbar-right {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    /* Buttons */
+    .btn {
+      background: transparent;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      padding: 6px 16px;
+      cursor: pointer;
+      font-size: 0.8rem;
+      font-family: 'Crimson Text', serif;
+      letter-spacing: 1px;
+      text-decoration: none;
+      display: inline-block;
+      transition: background 0.2s;
+    }
+
+    .btn:hover {
+      background: var(--gold);
+      color: #0d0b08;
+    }
+
+    /* Hero section */
+    .hero {
+      text-align: center;
+      padding: 60px 20px 40px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero h1 {
+      font-family: 'Cinzel', serif;
+      font-size: 2.8rem;
+      color: var(--gold);
+      margin-bottom: 8px;
+      letter-spacing: 4px;
+    }
+
+    .hero p {
+      color: var(--text-dim);
+      font-size: 1rem;
+      margin-bottom: 24px;
+      letter-spacing: 2px;
+    }
+
+    .social-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    /* Clock */
+    .clock-box {
+      text-align: center;
+      padding: 10px;
+      font-family: 'Cinzel', serif;
+      color: var(--text-dim);
+      font-size: 0.85rem;
+      letter-spacing: 2px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    #time-display {
+      color: var(--gold);
+      font-size: 1.1rem;
+    }
+
+    /* Main container */
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 30px 20px;
+    }
+
+    /* Section headings */
+    .section-title {
+      font-family: 'Cinzel', serif;
+      color: var(--gold);
+      font-size: 0.85rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+      margin-bottom: 20px;
+      margin-top: 40px;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      padding: 18px 22px;
+      margin-bottom: 14px;
+    }
+
+    .card-title {
+      font-family: 'Cinzel', serif;
+      color: var(--text);
+      font-size: 1rem;
+      margin-bottom: 4px;
+    }
+
+    .card-sub {
+      color: var(--gold);
+      font-size: 0.8rem;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      color: var(--text-dim);
+      font-size: 0.95rem;
+      margin: 0;
+    }
+
+    /* Skill tags */
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      border: 1px solid var(--border);
+      color: var(--text-dim);
+      padding: 4px 12px;
+      font-size: 0.8rem;
+      letter-spacing: 1px;
+    }
+
+    /* Project cards */
+    .project-card {
+      background: var(--card-bg);
+      border: 1px solid var(--gold);
+      padding: 22px;
+      margin-bottom: 14px;
+    }
+
+    .project-title {
+      font-family: 'Cinzel', serif;
+      color: var(--gold);
+      font-size: 1.1rem;
+      margin-bottom: 8px;
+    }
+
+    .project-desc {
+      color: var(--text-dim);
+      font-size: 0.95rem;
+      margin-bottom: 16px;
+    }
+
+    /* Contact row */
+    .contact-row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 10px;
+      align-items: center;
+    }
+
+    .contact-label {
+      color: var(--gold);
+      font-size: 0.8rem;
+      letter-spacing: 2px;
+      min-width: 90px;
+    }
+
+    .contact-value {
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 20px;
+      color: var(--text-dim);
+      font-size: 0.8rem;
+      letter-spacing: 2px;
+      margin-top: 40px;
+    }
+
+    /* Divider */
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 30px 0;
+    }
+
+    /* Mobile */
+    @media (max-width: 600px) {
+      .hero h1 {
+        font-size: 1.9rem;
+      }
+
+      .topbar {
+        flex-direction: column;
+        gap: 10px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Top bar -->
+  <nav class="topbar">
+    <span class="topbar-name">A. SINGH</span>
+    <div class="topbar-right">
+      <button class="btn" onclick="setDark()">☾ Dark</button>
+      <button class="btn" onclick="setLight()">☀ Light</button>
+    </div>
+  </nav>
+
+  <!-- Clock -->
+  <div class="clock-box">
+    <span id="time-display">23:53:17</span>
+    &nbsp;·&nbsp;
+    <span id="date-display">Tuesday, May 5 2026</span>
+  </div>
+
+  <!-- Hero -->
+  <header class="hero">
+    <h1>Abhinav Singh</h1>
+    <p>Web Developer &nbsp;·&nbsp; Computer Science Student &nbsp;·&nbsp; Creator</p>
+    <div class="social-buttons">
+      <a class="btn" href="https://github.com/Abhinav5169" target="_blank">⬡ GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/in/abhinav-singh-496944388/" target="_blank">⬡ LinkedIn</a>
+    </div>
+  </header>
+
+  <!-- Main content -->
+  <main class="container">
+
+    <!-- About -->
+    <h2 class="section-title">About</h2>
+    <p>
+      I'm Abhinav Singh, a second-year B.Tech Computer Science student who enjoys building
+      web applications and learning new technologies. I like solving practical problems through code
+      and am always looking to improve my skills.
+    </p>
+
+    <hr class="divider">
+
+    <!-- Education -->
+    <h2 class="section-title">Education</h2>
+
+    <div class="card">
+      <div class="card-title">Bachelor of Technology — Computer Science</div>
+      <div class="card-sub">2024 – 2028</div>
+      <p>Studying core CS subjects including web development, data structures, and software engineering.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Higher Secondary — Science (PCM + CS)</div>
+      <div class="card-sub">Completed 2024</div>
+      <p>Strong foundation in Mathematics, Physics, and Computer Science.</p>
+    </div>
+
+    <hr class="divider">
+
+    <!-- Skills -->
+    <h2 class="section-title">Skills</h2>
+
+    <div class="card-sub" style="margin-bottom: 8px;">Frontend</div>
+    <div class="tags" style="margin-bottom: 18px;">
+      <span class="tag">HTML</span>
+      <span class="tag">CSS</span>
+      <span class="tag">JavaScript</span>
+      <span class="tag">Responsive Design</span>
+    </div>
+
+    <div class="card-sub" style="margin-bottom: 8px;">Backend &amp; Tools</div>
+    <div class="tags" style="margin-bottom: 18px;">
+      <span class="tag">Python</span>
+      <span class="tag">Node.js</span>
+      <span class="tag">Git</span>
+      <span class="tag">GitHub</span>
+      <span class="tag">SQL</span>
+    </div>
+
+    <hr class="divider">
+
+    <!-- Projects -->
+    <h2 class="section-title">Projects Made</h2>
+
+    <div class="project-card">
+      <div class="project-title">Student Portal</div>
+      <p class="project-desc">
+        A full student portal web application built from scratch. Features include student
+        information display, navigation, and a clean interface — all using plain HTML, CSS,
+        and JavaScript. No frameworks used.
+      </p>
+      <a class="btn" href="https://sv-dev-ai.github.io/student-portal-/" target="_blank">View Project →</a>
+    </div>
+
+    <div class="project-card">
+      <div class="project-title">Shineora</div>
+      <p class="project-desc">
+        The Shineora website was created as a basic e-commerce project in the first year of college.
+        We used HTML for structure, CSS for design, and simple JavaScript for basic interactivity.
+        The website includes pages like Home, Products, and Contact with product images and prices.
+        It is a static website without backend or database, mainly to demonstrate basic web development skills.
+
+      </p>
+      <a class="btn" href="https://shineora.in/brand/shineora/" target="_blank">View Project →</a>
+    </div>
+
+    <hr class="divider">
+
+    <!-- Experience -->
+    <h2 class="section-title">Experience</h2>
+
+    <div class="card">
+      <div class="card-title">Self-Learning &amp; Personal Projects</div>
+      <div class="card-sub">2024 – Present</div>
+      <p>Built multiple web projects independently. Learned through online resources, documentation,
+        and hands-on practice.</p>
+    </div>
+
+    <hr class="divider">
+
+    <!-- Certifications -->
+    <h2 class="section-title">Certifications</h2>
+
+    <div class="card">
+      <div class="card-title">Coursera Certification</div>
+      <a class="btn"
+        href="https://www.coursera.org/account/accomplishments/verify/QO2SDKA8UASU?utm_source=mobile&utm_medium=certificate&utm_content=cert_image&utm_campaign=sharing_cta&utm_product=course"
+        target="_blank">Generative AI: Introduction and Applications →</a>
+      <a class="btn"
+        href="https://www.coursera.org/account/accomplishments/verify/R5H3GSG2X8PB?utm_source=mobile&utm_medium=certificate&utm_content=cert_image&utm_campaign=pdf_header_button&utm_product=course"
+        target="_blank">Introduction to Artificial Intelligence (AI) →</a>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    Abhinav Singh &nbsp;·&nbsp; Built with HTML &amp; CSS &nbsp;·&nbsp; <span id="year">2026</span>
+  </footer>
+
+  <!-- JavaScript -->
+  <script>
+
+    // Clock - updates time and date every second
+    function updateClock() {
+      var now = new Date();
+      var h = String(now.getHours()).padStart(2, '0');
+      var m = String(now.getMinutes()).padStart(2, '0');
+      var s = String(now.getSeconds()).padStart(2, '0');
+      document.getElementById('time-display').textContent = h + ':' + m + ':' + s;
+      var days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+      var months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+      var dateStr = days[now.getDay()] + ', ' + months[now.getMonth()] + ' ' + now.getDate() + ' ' + now.getFullYear();
+      document.getElementById('date-display').textContent = dateStr;
+      document.getElementById('year').textContent = now.getFullYear();
+    }
+
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    // Theme toggle - adds or removes light-mode class
+    function setDark() {
+      document.body.classList.remove('light-mode');
+    }
+
+    function setLight() {
+      document.body.classList.add('light-mode');
+    }
+
+  </script>
+
+</body>
+
+</html>
